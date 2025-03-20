@@ -1,5 +1,5 @@
-username,fullname,birthdate,secondary_groups,shared_folder
-frodo,Frodo Baggins,1980-09-22,fellowship,/theFellowshipShared
-samwise,Samwise Gamgee,1985-04-15,fellowship,/theFellowshipShared
-gandolf,Gandolf Grey,1950-07-10,sudo,/adminShared
-aragorn,Aragorn King,1975-03-01,fellowship,/theFellowshipShared
+e-mail,birthdate,groups,sharedFolder
+frodo.baggins@shire.org,1980-09-22,fellowship,/theFellowshipShared
+samwise.gamgee@shire.org,1985-04-15,fellowship,/theFellowshipShared
+gandolf.grey@middleearth.org,1950-07-10,sudo,/adminShared
+aragorn.king@gondor.org,1975-03-01,fellowship,/theFellowshipShared

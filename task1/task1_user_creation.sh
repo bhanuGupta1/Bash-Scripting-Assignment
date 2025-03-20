@@ -89,10 +89,13 @@ while IFS=',' read -r email birthdate groups shared_folder; do
     mkdir -p "$USER_SHARED_DIR"
     chown "$username:$username" "$USER_SHARED_DIR"
     chmod 700 "$USER_SHARED_DIR"
+    echo "Created user-specific folder: $USER_SHARED_DIR" | tee -a "$LOG_FILE"
 
-    # Step 9: Create symbolic link in user's home directory
+    # Step 8: Create symbolic link in user's home directory
     ln -s "$USER_SHARED_DIR" "/home/$username/shared"
+    echo "Created symbolic link for $username: /home/$username/shared" | tee -a "$LOG_FILE"
 
 done < "$CSV_FILE"
 
-echo "User creation and environment setup completed successfully."
+echo "User creation and environment setup completed successfully." | tee -a "$LOG_FILE"
+
