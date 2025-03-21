@@ -1,0 +1,62 @@
+# Bash Scripting Assignment - Self Assessment
+
+## Author
+- Name: [Bhanu Gupta]
+- Student ID: [1000124562]
+
+---
+
+## Task 1: User Creation and Environment Setup (60%)
+
+### Overview
+This task involved automating the creation of user accounts, assigning passwords, managing groups, and configuring shared folders within a Dockerized Ubuntu environment. The script reads user information from a CSV file, processes it, and performs the required operations.
+
+### Implementation Details
+1. **User Creation**:
+   - Extracted usernames from email addresses using the `cut` command.
+   - Set passwords based on birthdates in the format `MMYYYY` using the `date` command.
+   - Used the `useradd` command to create users with appropriate full names and default shells.
+
+2. **Group Management**:
+   - Assigned secondary groups to users as specified in the CSV file.
+   - Created groups dynamically if they did not already exist using the `groupadd` command.
+   - Added users to groups using the `usermod` command.
+
+3. **Shared Folder Configuration**:
+   - Created shared folders for each group specified in the CSV file.
+   - Set ownership of shared folders to `root:<group>` using the `chown` command.
+   - Configured permissions (`chmod 770`) to allow group members to access the shared folder.
+   - Created user-specific subdirectories within the shared folder and set their ownership to the respective users.
+
+4. **Symbolic Links**:
+   - Created symbolic links in each user's home directory pointing to their respective subdirectory in the shared folder.
+
+5. **Logging**:
+   - Implemented logging to `/var/log/user_script.log` using the `tee` command.
+   - Logged major actions such as user creation, group assignment, shared folder setup, and symbolic link creation.
+
+### Challenges Faced
+- **Extracting Usernames from Emails**:
+  - Initially struggled with extracting usernames from email addresses but resolved it using the `cut` command with the delimiter `@`.
+- **Password Formatting**:
+  - Debugged issues with incorrect password formatting by ensuring the `date` command correctly parsed the birthdate field.
+- **Shared Folder Permissions**:
+  - Encountered permission issues when setting up shared folders but resolved them by carefully using `chown` and `chmod`.
+
+### Improvements
+- **Error Handling**:
+  - Could add more robust error handling for invalid or malformed CSV files.
+- **Modularity**:
+  - Refactor the script into smaller functions for better readability and reusability.
+- **Edge Cases**:
+  - Test with edge cases such as missing fields, duplicate users, or invalid dates.
+
+---
+
+## Task 2: Backup Script (20%)
+
+### Overview
+This task involved creating a script to compress directories into `.tar.gz` archives and upload them to a specified backup directory. The script also includes meaningful console output and logging.
+
+### Implementation Details
+1. **Input Validation**:
