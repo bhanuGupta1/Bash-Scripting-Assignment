@@ -60,3 +60,65 @@ This task involved creating a script to compress directories into `.tar.gz` arch
 
 ### Implementation Details
 1. **Input Validation**:
+   - Validated that the input directory exists before proceeding.
+   - Prompted the user to specify the backup directory and validated its existence.
+
+2. **Backup Process**:
+   - Created a compressed `.tar.gz` archive of the specified directory using the `tar` command.
+   - Copied the archive to the specified backup directory using the `cp` command.
+   - Cleaned up temporary files after copying the archive.
+
+3. **Logging**:
+   - Logged major actions such as creating the archive, copying it to the backup directory, and cleaning up temporary files.
+   - Used the same `/var/log/user_script.log` file for consistency.
+
+### Challenges Faced
+- **Dynamic Backup Directory**:
+  - Initially hardcoded the backup directory but updated the script to prompt the user for flexibility.
+- **Validation**:
+  - Ensured robust validation for both the source directory and backup directory to prevent runtime errors.
+
+### Improvements
+- **Cloud Backups**:
+  - Add support for cloud storage solutions like AWS S3 or Google Drive.
+- **Compression Options**:
+  - Allow users to choose between different compression formats (e.g., `.zip`, `.tar.bz2`).
+
+---
+
+## General Reflection
+
+### Strengths
+- Successfully implemented both scripts with all core functionalities.
+- Demonstrated proficiency in Bash scripting, user management, and file system permissions.
+- Consistently used Git for version control, with regular commits and descriptive messages.
+- Adhered to the required project structure and included a detailed `README.md`.
+
+### Areas for Improvement
+- **Testing**:
+  - Perform more extensive testing with edge cases to ensure robustness.
+- **Documentation**:
+  - Expand the `README.md` with additional troubleshooting tips and examples.
+- **Script Optimization**:
+  - Refactor scripts for better modularity and reusability.
+
+### Final Evaluation
+Overall, I am satisfied with my submission and believe it meets the assignment requirements. The scripts are functional, well-documented, and include meaningful logging. However, there is always room for improvement, particularly in terms of error handling, modularity, and testing.
+
+---
+
+## Submission Checklist
+
+- [x] Task 1: User creation script (`task1_user_creation.sh`) completed and tested.
+- [x] Task 2: Backup script (`task2_backup.sh`) completed and tested.
+- [x] Logging implemented for both scripts (`/var/log/user_script.log`).
+- [x] Project structure adheres to requirements.
+- [x] `README.md` includes setup instructions, execution steps, and troubleshooting tips.
+- [x] `BSA_Self_Assessment.txt` reflects my work and challenges.
+- [x] Git usage is consistent with regular commits and descriptive messages.
+- [x] `.tar` archive created and ready for submission.
+
+---
+
+## Conclusion
+This assignment provided valuable hands-on experience with Bash scripting, user management, and process automation in a Dockerized environment. I learned how to handle real-world scenarios such as reading and processing CSV files, configuring permissions, and implementing logging mechanisms. While there are areas for improvement, I am confident that this submission demonstrates a solid understanding of the concepts covered in the course.
